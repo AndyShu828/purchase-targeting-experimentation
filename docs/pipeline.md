@@ -40,7 +40,7 @@ Airflow 有两种按 cron 排运行的模式。2026-10-12 在 3.3.2 上实测（
 
 - `data_interval_end` 在两种模式下都等于「哪天早上跑」，`logical_date` 换到模式 B 会早一天：不报错，打的分整体晚一天。
 - 意思也对得上：cutoff 是特征的不含上界（`event_date < cutoff`），`data_interval_end` 是「这一刻之前的数据齐了」，也是不含上界。
-- Paidy 用哪个编排工具、哪个版本查不到（JD 只写「like Prefect, Airflow, Argo」），取 `data_interval_end` 在 2 和 3 上意思不变。
+- 生产环境会用哪个编排工具、哪个版本无从确定（Prefect、Airflow、Argo 都常见），取 `data_interval_end` 在 Airflow 2 和 3 上意思不变。
 
 ## 4. `daily_score` 的 task
 

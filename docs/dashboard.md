@@ -7,18 +7,31 @@
 - [x] **决定（Andy，2026-10-14）：P6 做下面六项，Dashboard 之外按这个顺序；时间不够先砍最后一项**。
   1. **Looker Studio Dashboard 三页**：① 业务漏斗与留存 ② 模型监控 ③ 实验报告（含利润曲线）。
      计划原文：「最小可行版本是 P1、P3、P4，加上 P6 的 Dashboard」，不砍。
+     **2026-12-01 改（Andy）：① 已完成；② 做；③ 决定不做**（理由见本节末条）。
   2. **`docs/monitoring.md`：两类监控的设计**（PSI 当天可算；PR-AUC / lift 要等 14 天标签）。
      这是 P5 验收的第 3 条，P5 收尾时漏了（P5 review 之后对照计划原文发现）；写成第 ② 页的规格说明，和第 ② 页一起做。
   3. **README 定稿**：问题 → 方法 → 结果 → Mermaid 架构图 → 复现，英文为主，附日文概要和「数据与模拟说明」。
+     **2026-12-01 完成（#84）**：英文 `README.md` + 日文概要 `README_ja.md`，含 Mermaid 架构图和数据与模拟说明。
   4. **LookML 示例**（计划里是可选）：`view` + `explore`，注明未部署。
-     理由：JD「Looker dashboards are one of the main tools we use to deliver data science solutions」；Looker Studio 没有语义层，光做 Dashboard 说明不了 Looker。
+     理由：Looker 是常见的主力 BI 工具；Looker Studio 没有语义层，光做 Dashboard 说明不了 Looker。
+     **2026-12-01 改（Andy）：决定不做**（理由见本节末条）。
   5. **日文决策备忘录** `docs/decision_memo_ja.md`：一页，结论 / 建议 / 风险。
-     依赖 Paidy 业务研究：券的设定 2026-10-14 已按 Paidy 的实际产品更正（`experiment_design.md` 第 7 节）。
-  6. **`docs/event_mapping.md`**（可选，最先砍）：换成 BNPL App 的事件时，特征和标签怎么对应。理由：JD「clickstream data, app activity data」。
+     依赖业务研究：券的设定 2026-10-14 已按参照的日本 BNPL 服务的实际产品更正（`experiment_design.md` 第 7 节）。
+     **2026-12-01 改（Andy）：决定不做**（理由见本节末条）。
+  6. **`docs/event_mapping.md`**（可选，最先砍）：换成 BNPL App 的事件时，特征和标签怎么对应。理由：BNPL 服务手上的是点击流和 App 行为数据，本项目用的是网页事件。
+     **2026-12-01 改（Andy）：决定不做**（理由见本节末条）。
 - 决定不做：`docs/` 全量英文化。计划原文只要求 README 英文为主。
-- 决定不做（Andy，2026-10-14）：Tableau 版 Dashboard。JD 的「a BI tool like Looker, Tableau」紧接着说 Looker 是主要工具；概念与 Looker Studio 相同，
-  加的主要是界面操作。Tableau Public 只读抽取文件 / Google Sheets，官方 FAQ 的连接器里没有 BigQuery，要多搭一条导出路径。以后投 Tableau / Power BI 多的公司时再拿第 ① 页做一版（约 2–3h）。
-- 仓库之外（计划同周）：Paidy 业务研究的其余部分（日本 BNPL 市场）、自我介绍中英日、5 分钟项目讲解、至少两轮模拟面试、简历条目。
+- 决定不做（Andy，2026-10-14）：Tableau 版 Dashboard。这里以 Looker 一系为主；Tableau 的概念与 Looker Studio 相同，
+  加的主要是界面操作。Tableau Public 只读抽取文件 / Google Sheets，官方 FAQ 的连接器里没有 BigQuery，要多搭一条导出路径。以后需要 Tableau / Power BI 时再拿第 ① 页做一版（约 2–3h）。
+- [x] **决定（Andy，2026-12-01）：P6 剩下的只做第 1 项的第 ② 页（连同第 2 项的实现）；第 ③ 页和第 4、5、6 项决定不做**。
+  - 起因：项目的重心放到数据基盤（README 已按此改写，#84）；P6 的六项是 2026-10-14 按当时偏 BI 和业务决策的重心定的，按新重心逐项重看。
+  - 第 ② 页做：`monitoring.md` 第 3 节把报警线（lift@10% < 3.43）定在算出任何一天的实际 lift 之前，README 也写了这一点；
+    只有算出 cutoff 10-15 … 11-17 共 34 天的实际 lift、看它有没有跌破 3.43，监控才完整。约需一两天，排在其他事情之后。
+  - 第 ③ 页决定不做：实验和利润曲线偏数据科学，和数据基盤的重心关系不大；P4 的结论已在 README 和 `experiment_report.md`，看板上再放一遍增加的只是界面操作。
+  - 第 4 项 LookML 示例决定不做：需要展示 Looker 语义层时再做，记为以后的扩展。
+  - 第 5 项日文决策备忘录决定不做：偏业务决策，依赖仓库之外的业务研究，和数据基盤的重心关系不大。
+  - 第 6 项 `event_mapping.md` 决定不做：本来就是可选、最先砍的一项。
+- 仓库之外（计划同周）：日本 BNPL 市场的业务研究等，不在本仓库记录。
 
 ## 2. 约束
 
